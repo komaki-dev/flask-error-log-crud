@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+  {% extends "template.html" %} {% block content %}
+
+  <h2 id="title-area">
+    <span id="baby-icon" style="cursor: pointer;">🐣</span> 産まれたてバグちゃんたち
+  </h2>
+    <div id="speech-bubble" style="display: none;"></div>
+  <p style="text-align: center; font-style: italic; color: gray">
+    すべては学びのために、今日も1匹、誕生しました。
+  </p>
+  <div class="button-wrapper">
+    <a href="{{url_for('form')}}" class="button-link">また、生まれました✋</a>
+    <a href="{{url_for('deleted_log')}}" class="secondary-button">🕊️ 巣立った子たちを見る</a>
+  </div>
+  <table border="1">
+    <tr>
+      <th>No.</th>
+      <th>日付け</th>
+      <th>カテゴリー</th>
+      <th>内容</th>
+      <th>修正したところ</th>
+      <th>修正/削除</th>
+    </tr>
+    {% for row in errors %}
+    <tr>
+      {% if row.id <= 50 %} {% set icon ="🐣" %} {% elif row.id <= 100 %} {% set
+      icon ="🐤" %} {% else %} {% set icon ="🐓" %} {% endif %}
+
+      <td>{{ icon }} #{{ row.id }}</td>
+      <td>{{row.date}}</td>
+      <td>{{row.category}}</td>
+      <td>{{row.content}}</td>
+      <td>{{row.fix}}</td>
+      <td>
+        <a href="{{url_for('edit',id = row.id)}}" class="button-link">進化</a>
+        <form class="mini-form" action="{{url_for('delete',id = row.id)}}" method="post">
+          <button class="mini-button" type="submit" onclick="return confirm('成長を見届け旅立たせますか？')">巣立ち</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <br />
+  
+  {% endblock %}
+  {% block scripts %}
+  <script src="{{url_for('static',filename='icon.js')}}"></script>
+  {% endblock %}
+</html>

@@ -1,0 +1,200 @@
+body {
+  background-color: #f3f7f0; /* 育児手帳っぽい柔らかさ */
+  font-family: "Segoe UI", sans-serif;
+  color: #333;
+  padding: 30px;
+}
+
+h1,
+h2 {
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  text-align: center;
+  color: #6b705c;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+form {
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+}
+
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+button {
+  display: block;
+  margin: 0 auto;
+  background-color: #ffb703;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+  background-color: #e09f00;
+}
+
+a {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #007bff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+table {
+  border-collapse: collapse;
+  width: 95%;
+  margin: 20px auto;
+  background-color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 12px 15px;
+  text-align: left;
+}
+
+th {
+  background-color: #fef3c7; /* 薄オレンジ */
+  color: #333;
+  font-weight: bold;
+}
+
+td {
+  background-color: #ffffff;
+}
+
+tr:nth-child(even) td {
+  background-color: #f9fafb;
+}
+
+tr:hover td {
+  background-color: #fff7ed;
+}
+
+.button-link {
+  display: inline-block;
+  background-color: #ff6f61;
+  color: white;
+  padding: 12px 20px;
+  margin: 0 auto;
+  margin-bottom: 20px;
+  text-decoration: none;
+  font-size: 16px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s;
+}
+
+.button-link:hover {
+  background-color: #e65b50;
+}
+
+.button-wrapper {
+  text-align: center;
+  margin: 30px 0;
+}
+
+td:first-child {
+  font-weight: bold;
+  color: #ff6f61;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 日付・カテゴリだけは折り返し禁止 */
+th:nth-child(1),
+td:nth-child(1),
+th:nth-child(2),
+td:nth-child(2),
+th:nth-child(3) {
+  white-space: nowrap;
+}
+
+td:nth-child(3),
+td:nth-child(4),
+td:nth-child(5) {
+  white-space: pre-wrap;
+}
+
+form.mini-form {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+button.mini-button {
+  white-space: nowrap;
+}
+
+button.restore-button {
+  margin: 0;
+}
+
+#speech-bubble {
+  display: none;
+  position: absolute;
+  background: #fffbe6;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 999;
+  max-width: 200px;
+}
+
+/* 🧷 三角（しっぽ） */
+#speech-bubble::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: 40px;  /* ← 右側にピョコン！ */
+  border-width: 8px;
+  border-style: solid;
+  border-color: transparent transparent #fffbe6 transparent;
+}
+
+#speech-bubble::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  right: 15px;
+  border-width: 9px;
+  border-style: solid;
+  border-color: transparent transparent #ccc transparent;
+  z-index: -1;
+}

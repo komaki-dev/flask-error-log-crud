@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+  {% extends "template.html" %} {% block content %}
+
+  <h1>🕊️ 巣立ったバグちゃんたち</h1>
+  <p style="text-align: center; font-style: italic; color: gray">
+    巣立ちは私の糧となる。
+  </p>
+  <div class="button-wrapper">
+    <a href="{{url_for('index')}}" class="button-link">現在の子たちを見る</a>
+  </div>
+  <table border="1">
+    <tr>
+      <th>No.</th>
+      <th>日付け</th>
+      <th>カテゴリー</th>
+      <th>内容</th>
+      <th>修正したところ</th>
+      <th>修正/削除</th>
+    </tr>
+    {% for row in d_log %}
+    <tr>
+        {% set icon ="🕊️" %}
+      <td>{{ icon }} #{{ row.id }}</td>
+      <td>{{row.date}}</td>
+      <td>{{row.category}}</td>
+      <td>{{row.content}}</td>
+      <td>{{row.fix}}</td>
+      <td>
+        <form class="mini-form" action="{{url_for('restore',id = row.id)}}" method="post">
+          <button class="restore-button" type="submit" onclick="return confirm('出戻りさせますか？')">出戻り</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <br />
+
+  {% endblock %}
+</html>

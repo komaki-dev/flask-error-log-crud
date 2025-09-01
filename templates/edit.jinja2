@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+{% extends "template.html" %}
+    {% block content %}
+    <h1>🐣バグちゃんの進化</h1>
+    <form action="{{url_for('edit',id=error.id)}}" method="post">
+        <input type="hidden" name="id" value="{{error.id}}">
+      日付け：<input type="date" name="date" value="{{error.date}}"><br><br>
+      カテゴリ：
+      <select name="category" >
+        <option value="Flask" {% if error.category == "Flask" %}selected{% endif %}>Flask</option>
+        <option value="SQL" {% if error.category == "SQL" %}selected{% endif %}>SQL</option>
+        <option value="HTML/CSS" {% if error.category == "HTML/CSS" %}selected{% endif %}>HTML/CSS</option>
+        <option value="C#" {% if error.category == "C#" %}selected{% endif %}>C#</option>
+        <option value="タイポ" {% if error.category == "タイポ" %}selected{% endif %}>タイポ</option>
+        <option value="その他" {% if error.category == "その他" %}selected{% endif %}>その他</option>
+      </select><br><br>
+      内容：<textarea name="content" rows="4" cols="40">{{error.content}}</textarea><br><br>
+      修正版：<textarea name="fix" rows="4" cols="40">{{error.fix}}</textarea><br><br>
+      <button type="submit">進化する🐓</button>
+    </form>
+
+    {% endblock %}
+    
+</html>
